@@ -15,6 +15,8 @@ import bpy, sys, os, importlib, shutil, time, argparse, hashlib
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
+if os.path.isdir(os.path.join(ROOT, "out", "pylib")):      # local Pillow for Blender's Python (see README)
+    sys.path.append(os.path.join(ROOT, "out", "pylib"))
 from doggo import core  # noqa
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -28,6 +30,7 @@ ap.add_argument("--scale", type=float, default=1.0)
 ap.add_argument("--samples", type=int, default=16)
 ap.add_argument("--step", type=int, default=1)
 ap.add_argument("--out", default=os.path.join(ROOT, "out", "frames"))
+ap.add_argument("--keep-going", action="store_true", help="skip shots that fail to build (previews)")
 ap.add_argument("--blend", default=None, help="save the built .blend of the first shot here")
 a = ap.parse_args(argv)
 
@@ -65,8 +68,16 @@ for (t0, t1, fn) in SHOTS:
         continue
     sc = core.new_scene(res=res, samples=a.samples)
     core.set_shot_start(t0)
-    fn()
-    core.finalize()
+    try:
+        fn()
+        core.finalize()
+    except Exception:
+        import traceback
+        print(f"[FAIL] {fn.__name__}", flush=True)
+        traceback.print_exc()
+        if a.keep_going:
+            continue
+        raise
     sc.render.resolution_x, sc.render.resolution_y = res
     if a.blend:
         bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(a.blend))

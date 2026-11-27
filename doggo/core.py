@@ -85,7 +85,11 @@ class Grad:
 # ---------------------------------------------------------------- scene
 def new_scene(bg="#ffffff", res=(1920, 1080), samples=16):
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    _state.update(z=0, n=0, mats={}, fonts={}, imgs={})
+    _state.update(z=0, n=0, mats={}, fonts={}, imgs={}, layers=None)
+    _COLL[0] = None
+    _CLIP[0] = None
+    _MONO[0] = None
+    _SWITCHES.clear()
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
@@ -121,8 +125,11 @@ def new_scene(bg="#ffffff", res=(1920, 1080), samples=16):
     return sc
 
 
+_COLL = [None]
+
+
 def _link(ob, parent):
-    bpy.context.scene.collection.objects.link(ob)
+    (_COLL[0] or bpy.context.scene.collection).objects.link(ob)
     if parent is not None:
         ob.parent = parent
 
@@ -166,6 +173,84 @@ def group(parent=None, x=0, y=0, rot=0, s=1, name=None):
 def bump(n=1):
     """reserve some z room (e.g. before building something meant to sit on top)"""
     _state["z"] += n
+
+
+class layer:
+    """with layer('fg'): objects go into a separate collection rendered as its own view layer.
+    Use blur_below(px) once to blur everything that is NOT in the 'fg' layer (compositor)."""
+
+    def __init__(self, name="fg"):
+        self.name = name
+
+    def __enter__(self):
+        sc = bpy.context.scene
+        c = bpy.data.collections.get(self.name)
+        if c is None:
+            c = bpy.data.collections.new(self.name)
+            sc.collection.children.link(c)
+        self.prev = _COLL[0]; _COLL[0] = c
+
+    def __exit__(self, *a):
+        _COLL[0] = self.prev
+
+
+def blur_below(px=12, fg="fg"):
+    """blur the base layer by px (1080p pixels); objects inside `with layer(fg)` stay sharp on top."""
+    sc = bpy.context.scene
+    c = bpy.data.collections.get(fg)
+    if c is None:
+        c = bpy.data.collections.new(fg)
+        sc.collection.children.link(c)
+    base = sc.view_layers[0]
+    base.name = "base"
+    base.layer_collection.children[fg].exclude = True
+    vl = sc.view_layers.get("fglayer") or sc.view_layers.new("fglayer")
+    for ch in vl.layer_collection.children:
+        ch.exclude = ch.name != fg
+    # hide scene-root objects from the fg layer: move them is not possible, so use holdout-free trick:
+    # the base objects live in the scene master collection which every view layer renders, so we
+    # instead put base objects in their own collection at build end (see finalize_layers()).
+    sc.render.film_transparent = True
+    sc.use_nodes = True
+    nt = sc.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    rl1 = nt.nodes.new("CompositorNodeRLayers"); rl1.layer = "base"
+    rl2 = nt.nodes.new("CompositorNodeRLayers"); rl2.layer = "fglayer"
+    bl = nt.nodes.new("CompositorNodeBlur"); bl.filter_type = "GAUSS"
+    bl.use_relative = True
+    bl.factor_x = bl.factor_y = px / 1080 * 100 * (1080 / 1920)
+    bl.factor_y = px / 1080 * 100
+    bl.aspect_correction = "NONE"
+    ao = nt.nodes.new("CompositorNodeAlphaOver")
+    comp = nt.nodes.new("CompositorNodeComposite")
+    nt.links.new(rl1.outputs["Image"], bl.inputs["Image"])
+    nt.links.new(bl.outputs["Image"], ao.inputs[1])
+    nt.links.new(rl2.outputs["Image"], ao.inputs[2])
+    nt.links.new(ao.outputs["Image"], comp.inputs["Image"])
+    _state["layers"] = fg
+
+
+def finalize_layers():
+    """move objects linked to the scene master collection into a 'base' collection so the fg view layer
+    can exclude them"""
+    fg = _state.get("layers")
+    if not fg:
+        return
+    sc = bpy.context.scene
+    basec = bpy.data.collections.new("basecoll")
+    sc.collection.children.link(basec)
+    for ob in list(sc.collection.objects):
+        if ob.type == "CAMERA":
+            continue
+        basec.objects.link(ob)
+        sc.collection.objects.unlink(ob)
+    for vl in sc.view_layers:
+        for ch in vl.layer_collection.children:
+            if vl.name == "base":
+                ch.exclude = ch.name == fg
+            else:
+                ch.exclude = ch.name != fg
 
 
 # ---------------------------------------------------------------- geometry
@@ -519,6 +604,20 @@ def _clip_nodes(nt, clip, a_in):
 
 # ---------------------------------------------------------------- shapes
 _CLIP = [None]
+_MONO = [None]
+
+
+class mono:
+    """with mono('#000000'):  every fill and stroke made inside uses this one colour (silhouettes)"""
+
+    def __init__(self, color):
+        self.c = color
+
+    def __enter__(self):
+        self.prev = _MONO[0]; _MONO[0] = self.c
+
+    def __exit__(self, *a):
+        _MONO[0] = self.prev
 
 
 class clipping:
@@ -565,6 +664,9 @@ def shape(geom, fill=None, stroke=None, w=8, parent=None, x=0, y=0, alpha=1.0, n
         geom = smooth(geom, True)
     nm = name or _name("s")
     clip = _CLIP[0]
+    if _MONO[0] is not None:
+        fill = _MONO[0] if fill is not None else None
+        stroke = _MONO[0] if stroke is not None else None
     root = group(parent, x, y, name=nm) if (fill is not None and stroke is not None) else None
     host = root if root is not None else parent
     made = []
@@ -726,6 +828,7 @@ def image(file, x=0, y=0, w=400, h=None, parent=None, alpha=1.0, anchor="center"
     nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2])
     nt.links.new(mx.outputs[0], out.inputs["Surface"])
     me.materials.append(m)
+    ob["w"], ob["h"] = w, h
     return ob
 
 
@@ -878,6 +981,7 @@ def finalize():
     for s in _SWITCHES:
         s.finalize()
     _SWITCHES.clear()
+    finalize_layers()
 
 
 # ---------------------------------------------------------------- camera
