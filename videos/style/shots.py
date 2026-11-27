@@ -84,9 +84,9 @@ def a_no():
 
 def a_find_out():
     bgs.sea_surface(horizon=300)
+    d = Dog(None, 900, 700, 0.4, arms="lift", eyes="closed", mouth="grin")
+    hand = (900 + (-40 - 385) * 0.4, 700 + (120 - 945) * 0.4)
     boat = props.boat_side(None, 700, 760, 1.4)
-    d = Dog(None, 900, 560, 0.4, arms="lift", eyes="closed", mouth="grin")
-    hand = (900 + (-40 - 385) * 0.4, 560 + (120 - 945) * 0.4)
     st = Stickman(None, hand[0], hand[1] + 95, 0.32, eyes="wide", mouth="o", arms="up", legs="float")
     key(st.root, T(1.7), hand[0], hand[1] + 95, ease="in"); key(st.root, T(2.6), hand[0] - 60, 900)
     d.set(1.7, arms="wave")
@@ -198,9 +198,6 @@ def a_eyes_indep():
         key(e.eyeL, T(t), rot=rnd.uniform(-40, 30), ease="const")
         key(e.eyeR, T(t + 0.12), rot=rnd.uniform(-30, 40), ease="const")
         t += 0.55
-    for i, c in enumerate(("#ff3b3b", "#ffa51a", "#ffe11a", "#3ad15a", "#1a8cff", "#9b5cff")):
-        b = shape(rect(-100 + i * 0, 0, 10, 10), c)
-        show(b, T(99))
 
 
 def a_lock():
@@ -247,7 +244,7 @@ def a_bullet():
         key(o, T(0.3), -300, y, ease="lin"); key(o, T(2.4), 2300, y)
     text("BULLET", 300, 200, 60, FONT_SANS, "#7d8794")
     text("CLUB", 300, 620, 60, FONT_SANS, "#ff2b6e")
-    eq = burst_text("≈", 1700, 540, 200, "#ffffff")
+    eq = burst_text("≈", 960, 540, 200, "#ffffff")
     pop(eq, 2.0)
 
 
