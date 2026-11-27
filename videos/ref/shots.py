@@ -150,14 +150,14 @@ def s_chain():
 def s_challenger():
     bgs.sea_surface(horizon=430)
     rig = group(None, 0, 0)
-    props.chain(rig, 960, -200, 500)
-    props.net_basket(rig, 960, 300, 1.0)
-    m = MantisFront(rig, 990, 835, 0.92)
+    props.chain(rig, 960, -400, 300)
+    props.net_basket(rig, 960, -150, 1.9)
+    m = MantisFront(rig, 990, 975, 1.15)
     key(rig, T(0), 0, 40, ease="out"); key(rig, T(1.0), 0, 0)
     for i, (dx, dy) in enumerate(((-300, 880), (260, 900), (-120, 930), (380, 860))):
         dr = shape(ellipse(960 + dx, dy, 6, 12), "#ffffff", None, 0)
         key(dr, T(0), 960 + dx, dy, ease="in"); key(dr, T(0.8), 960 + dx, dy + 200)
-    t = ui.title(["CHALLENGER 1", "MANTIS SHRIMP"], None, 958, 100, 116, 104)
+    t = ui.title(["CHALLENGER 1", "MANTIS SHRIMP"], None, 960, 135, 170, 150)
     show(t.lines[0], T(0.77)); show(t.lines[1], T(1.77))
     key(m.eyes[0], T(0), rot=0); key(m.eyes[1], T(0), rot=0)
 
@@ -585,10 +585,10 @@ def s_diagram():
     show(red.root, T(4.25))
     show(pale.abdomen, T(0.5)); show(pale.legs, T(1.75)); show(pale.claws, T(99))
     show(red.claws, T(7.75))
-    l1 = ui.label("cephalothorax", 1480, 400, "right", size=30)
-    l2 = ui.label("abdomen", 1480, 780, "right", size=30)
-    l3 = ui.label("jointed legs", 460, 600, "left", size=30)
-    l4 = ui.label("exoskeleton", 1480, 600, "right", size=30)
+    l1 = ui.label("cephalothorax", 1480, 400, "right", size=42)
+    l2 = ui.label("abdomen", 1480, 780, "right", size=42)
+    l3 = ui.label("jointed legs", 460, 600, "left", size=42)
+    l4 = ui.label("exoskeleton", 1480, 600, "right", size=42)
     show(l2, T(0.5)); show(l3, T(1.5)); show(l4, T(4.25))
 
 
