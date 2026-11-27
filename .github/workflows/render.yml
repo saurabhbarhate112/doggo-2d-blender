@@ -68,6 +68,7 @@ jobs:
         run: ~/blender/4.2/python/bin/python3.11 -m pip install --quiet pillow
       - name: Render chunk
         run: |
+          set -o pipefail
           PER=${{ needs.plan.outputs.per }}; FR=${{ needs.plan.outputs.frames }}
           S=$(( ${{ matrix.idx }} * PER )); E=$(( S + PER )); [ $E -gt $FR ] && E=$FR
           echo "frames $S..$E"

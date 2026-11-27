@@ -1,6 +1,6 @@
 .env
-ref/
-out/
+/ref/
+/out/
 *.blend
 *.blend1
 __pycache__/
