@@ -77,8 +77,9 @@ def s_bow():
     Shrimp(None, 430, 820, 0.38, flip=True)
     Isopod(None, 520, 1050, 0.4)
     CrabSide(None, 1080, 1080, 0.36, col="#9aa64a", dark="#7a8635")
-    glow = fx.glow(None, 800, 690, 70, "#7ff3ff", 0.9)
-    shape(circle(800, 690, 16), "#e9ffff")
+    glow = group()
+    fx.glow(glow, 800, 690, 70, "#7ff3ff", 0.9)
+    shape(circle(800, 690, 16), "#e9ffff", parent=glow)
     show(glow, T(2.9))
     # stickman & gear (centre)
     gear = group()
@@ -89,10 +90,14 @@ def s_bow():
     # giant spider-crab legs reaching in (top right) at 9.0s
     legs = group(None, 2300, -200)
     for k in range(3):
-        pts = [(0, k * 60), (-300 - k * 40, 120 + k * 80), (-420 - k * 50, 360 + k * 60)]
-        stroke(poly(pts, closed=False), "#111111", 46, legs)
-        stroke(poly(pts, closed=False), "#e8463a", 30, legs)
-    key(legs, T(0), 2600, -300); key(legs, T(4.05), 2600, -300, ease="out"); key(legs, T(4.45), 2250, -120)
+        pts = [(0, k * 90), (-330 - k * 60, 140 + k * 110), (-480 - k * 80, 420 + k * 90)]
+        stroke(poly(pts, closed=False), "#111111", 70, legs)
+        stroke(poly(pts, closed=False), "#e8463a", 50, legs)
+        for j in range(4):
+            px = pts[1][0] + (pts[2][0] - pts[1][0]) * j / 4
+            py = pts[1][1] + (pts[2][1] - pts[1][1]) * j / 4
+            stroke(line((px, py), (px + 30, py - 22)), "#111111", 8, legs)
+    key(legs, T(0), 2700, -400); key(legs, T(4.05), 2700, -400, ease="out"); key(legs, T(4.45), 2120, -80)
     wobble(legs, T(4.5), T(5.7), 6, 3)
     # camera: close on stickman, then pull back
     cam(T(0), 910, 700, 4.3, ease="lin"); cam(T(1.7), 915, 705, 4.45, ease="cin"); cam(T(2.1), 960, 540, 1.0)
@@ -612,8 +617,9 @@ def lifecycle_row(stage, t_photos=None, t_toon=(), title=None, t_title=None):
     crops = [(0.3, 0.3, 0.7, 0.7), (0.2, 0.1, 0.8, 0.9), (0.2, 0.1, 0.8, 0.9), (0.1, 0.0, 0.9, 1.0)]
     for i, c in enumerate(centres):
         with clipping(("circle", c[0], c[1], 178)):
-            g = ui.photo(keys[i], None, c[0], c[1], 420, crop=crops[i], blur=14)
-            shape(circle(c[0], c[1], 200), "#0a1a33", alpha=0.35)
+            g = group()
+            ui.photo(keys[i], g, c[0], c[1], 420, crop=crops[i], blur=14)
+            shape(circle(c[0], c[1], 200), "#0a1a33", None, 0, g, alpha=0.35)
         if t_photos is not None:
             show(g, T(t_photos + i * 0.25))
     toons = []
