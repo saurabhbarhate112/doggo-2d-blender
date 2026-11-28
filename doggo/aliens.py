@@ -173,14 +173,18 @@ class Agent(Host):
                 shape(poly(pts), "#ffd23a", INK, 6, g)
 
     def _disguise(self, val, g):
+        """full | nomust (mustache gone) | flip (mustache upside down) | glasses (no hat) | none"""
         if val == "none":
             return
         n = self.k["eyes"]
-        # fake mustache
         my = -590
-        shape(smooth([(0, my - 10), (-40, my - 22), (-96, my - 6), (-120, my + 22), (-70, my + 14), (-30, my + 22), (0, my + 8),
-                      (30, my + 22), (70, my + 14), (120, my + 22), (96, my - 6), (40, my - 22)]), "#2a1d16", INK, 6, g)
-        if val in ("full", "glasses"):
+        must = [(0, my - 10), (-40, my - 22), (-96, my - 6), (-120, my + 22), (-70, my + 14), (-30, my + 22), (0, my + 8), (30, my + 22),
+                (70, my + 14), (120, my + 22), (96, my - 6), (40, my - 22)]
+        if val == "flip":
+            must = [(x, 2 * my - y + 4) for x, y in must]
+        if val in ("full", "flip", "glasses"):
+            shape(smooth(must), "#2a1d16", INK, 6, g)
+        if val in ("full", "flip", "nomust", "glasses"):
             if n == 1:
                 shape(circle(0, -690, 122), "#dff3ff", None, 0, g, alpha=0.22)
                 shape(circle(0, -690, 122), None, "#1a1a22", 14, g)
@@ -198,7 +202,7 @@ class Agent(Host):
                     stroke(line((sd * 136, ey - 10), (sd * 196, ey - 26)), INK, 9, g)
                 shape(smooth([(-18, ey + 10), (0, ey - 10), (18, ey + 10), (24, ey + 70), (0, ey + 84), (-24, ey + 70)]), "#f2b38f", INK, 7,
                       g)
-        if val == "full":
+        if val in ("full", "flip", "nomust"):
             hy = -860 if self.kind != "blip" else -840
             shape(smooth([(-230, hy + 20, "k"), (-150, hy - 4), (150, hy - 4), (230, hy + 20, "k"), (150, hy + 36), (-150, hy + 36)]), HAT,
                   INK, 10, g)
@@ -206,3 +210,11 @@ class Agent(Host):
                   HAT, INK, 10, g)
             shape(rect(-136, hy - 40, 272, 36), HAT_D, INK, 6, g)
             stroke(smooth([(-90, hy - 120), (-40, hy - 140)], closed=False), "#7a604c", 8, g)
+
+
+def mustache(parent=None, x=0, y=0, s=1.0, rot=0):
+    """the fake mustache as a loose prop (it falls off)"""
+    g = group(parent, x, y, rot=rot, s=s)
+    shape(smooth([(0, -10), (-40, -22), (-96, -6), (-120, 22), (-70, 14), (-30, 22), (0, 8), (30, 22), (70, 14), (120, 22), (96, -6),
+                  (40, -22)]), "#2a1d16", INK, 6, g)
+    return g

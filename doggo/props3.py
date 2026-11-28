@@ -384,7 +384,7 @@ def dig_site(parent=None):
 
 
 # ------------------------------------------------------------------ news desk
-def news_desk(parent=None, x=960, y=1080, s=1.0):
+def news_desk(parent=None, x=960, y=1080, s=1.0, title="CAVE NEWS"):
     g = G(parent, x, y, s, name="desk")
     shape(smooth([(-600, 0, "k"), (-560, -320, "k"), (560, -320, "k"), (600, 0, "k")]), "#8f92a2", INK, 12, g)
     for row in range(3):
@@ -398,8 +398,8 @@ def news_desk(parent=None, x=960, y=1080, s=1.0):
     stroke(line((-560, -340), (560, -340)), WHITE, 6, g, alpha=0.6)
     pl = G(g, 0, -170)
     shape(rrect(-280, -66, 560, 132, 20), "#3e2a20", INK, 8, pl)
-    text("CAVE NEWS", 3, 5, 84, FONT_ROUND, "#2a1a12", parent=pl)
-    text("CAVE NEWS", 0, 0, 84, FONT_ROUND, "#e8a64a", parent=pl)
+    text(title, 3, 5, 84, FONT_TITLE, "#2a1a12", parent=pl)
+    text(title, 0, 0, 84, FONT_TITLE, "#e8a64a", parent=pl)
     # bone microphone
     mic = G(g, 330, -350)
     stroke(line((0, 0), (0, -110)), "#efe4c8", 16, mic)

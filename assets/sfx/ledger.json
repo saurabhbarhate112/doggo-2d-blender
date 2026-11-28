@@ -310,5 +310,65 @@
   "status": 200,
   "dur": 1,
   "result": "ok"
+ },
+ "transmission": {
+  "id": "76952eca2b7045f38d390f7b457a8d6f",
+  "status": 200,
+  "dur": 2,
+  "result": "ok"
+ },
+ "glitch": {
+  "id": "eea6f8e7bfb84b0d81358ce2cf790e6d",
+  "status": 200,
+  "dur": 1,
+  "result": "ok"
+ },
+ "beam": {
+  "id": "32da08a363ea4137bacff4ca0cd4110f",
+  "status": 200,
+  "dur": 3,
+  "result": "ok"
+ },
+ "ufo": {
+  "id": "c30f815477d8485ab853f1a83dc8d991",
+  "status": 200,
+  "dur": 2,
+  "result": "ok"
+ },
+ "alien_gasp": {
+  "id": "abca3f1d5534471ca3fb9d4a3605a296",
+  "status": 200,
+  "dur": 2,
+  "result": "ok"
+ },
+ "alien_cheer": {
+  "id": "891d659a92034c23bf46391aa228fe52",
+  "status": 200,
+  "dur": 2,
+  "result": "ok"
+ },
+ "alien_laugh": {
+  "id": "2b7874b0ca5a4c74b0fd293c24fd54b0",
+  "status": 200,
+  "dur": 2,
+  "result": "ok"
+ },
+ "rip": {
+  "id": "8e7c5fe02b054f338c8799aa59f3c687",
+  "status": 200,
+  "dur": 1,
+  "result": "ok"
+ },
+ "scream_short": {
+  "id": "090b2ca5bfa34602903a50f11e956b6d",
+  "status": 200,
+  "dur": 1,
+  "result": "ok"
+ },
+ "teleport": {
+  "id": "f895225e3cec426481c23a6913f01793",
+  "status": 200,
+  "dur": 1,
+  "result": "ok"
  }
 }

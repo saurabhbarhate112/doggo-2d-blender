@@ -59,13 +59,13 @@ class Actor:
     def _hold(self, f):
         key(self.g, f, self.cx, self.cy, rot=self.crot, ease="const")
 
-    def pose(self, t, lean=None, dx=None, dy=None, pop=7.0, ant=None, **kw):
+    def pose(self, t, lean=None, dx=None, dy=None, pop=7.0, antic=None, **kw):
         """pose swap at t with a 2-frame position pop (never stretches the drawing).
-        ant: slots shown 3 frames earlier as an anticipation pose"""
+        antic: slots shown 3 frames earlier as an anticipation pose"""
         for k in ("sq", "settle"):
             kw.pop(k, None)
-        if ant:
-            self.set(max(0.0, t - 0.125), **ant)
+        if antic:
+            self.set(max(0.0, t - 0.125), **antic)
         f = T(t)
         self._hold(f - 1)
         nx = self.cx if dx is None else dx
@@ -150,7 +150,7 @@ class Actor:
 
     def size(self):
         """(half width, body centre y, half height) in actor px"""
-        if type(self.ch).__name__ == "Caveman":
+        if type(self.ch).__name__ in ("Caveman", "Agent"):
             return 230 * self.s, -430 * self.s, 300 * self.s
         return 95 * self.s, -200 * self.s, 150 * self.s
 

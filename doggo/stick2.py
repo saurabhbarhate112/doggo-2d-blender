@@ -37,10 +37,12 @@ class Stick2(Stickman):
               body, ink, self.LW, self.body)
         stroke(smooth([(2, -120), (-5, -100), (4, -80), (-4, -60), (3, -40)], closed=False), ink, 5, self.body)
         self._wear_body(costume)
+        self._init_slots({"btint": (self.body, "none")})
         self.arms = group(o, 0, -95)
         self._init_slots({"arms": (self.arms, arms)})
         self.head = group(o, 0, -230)
         shape(circle(0, -78, 82), WHITE, ink, self.LW + 1, self.head)
+        self._init_slots({"tint": (self.head, "none")})
         self._wear_under_face(costume)
         self.face = group(self.head, 0, -78)
         self._init_slots({"eyes": (self.face, eyes), "mouth": (self.face, mouth), "brows": (self.face, brows)})
@@ -159,8 +161,34 @@ class Stick2(Stickman):
             stroke(smooth([(-74, -146), (0, -152), (74, -146)], closed=False), "#8a6a3a", 10, h)
 
     # ------------------------------------------------------------ extra poses
+    TINTS = {"hot": "#ff8f8f", "cold": "#8fd0ff", "sick": "#a8d86a", "red": "#ff6a5a", "pale": "#dcdce6"}
+
     def build_option(self, slot, val, g):
         ink, LW = self.ink, self.LW
+        if slot in ("tint", "btint"):
+            col = self.TINTS.get(val)
+            if col is None:
+                return
+            if slot == "btint":
+                shape(smooth([(-44, -144), (44, -144), (43, -22, "k"), (36, -6, "k"), (-36, -6, "k"), (-43, -22, "k")]), col, None, 0, g,
+                      alpha=0.6)
+                return
+            shape(circle(0, -78, 76), col, None, 0, g, alpha=0.62)
+            import random as _r
+            rnd = _r.Random(7)
+            if val == "hot":
+                for k in range(12):
+                    shape(circle(rnd.uniform(-55, 55), rnd.uniform(-40, 20) - 78, rnd.uniform(3, 5)), "#d84a4a", None, 0, g, alpha=0.7)
+                for (sx, sy) in ((70, -130), (-76, -110)):
+                    shape(path(f"M{sx},{sy} q-12,22 0,30 q12,-8 0,-30 Z"), "#7cc4f5", ink, 3, g)
+            elif val == "cold":
+                for k in range(6):
+                    x0, y0 = rnd.uniform(-60, 60), rnd.uniform(-150, -120)
+                    stroke(line((x0, y0), (x0 + rnd.uniform(-8, 8), y0 + 18)), WHITE, 5, g)
+            elif val == "sick":
+                for k in range(8):
+                    shape(circle(rnd.uniform(-55, 55), rnd.uniform(-60, 20) - 78, rnd.uniform(5, 9)), "#6b9a3a", None, 0, g, alpha=0.7)
+            return
         if slot == "legs":
             P = {"cross": ([(-28, -100), (12, -48), (34, 0)], [(28, -100), (-12, -48), (-34, 0)]),
                  "cross2": ([(-28, -100), (-2, -50), (-38, 0)], [(28, -100), (2, -50), (38, 0)]),
