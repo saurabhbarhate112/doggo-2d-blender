@@ -34,7 +34,7 @@ class Zorp(Character):
     LW = 18
 
     def __init__(self, parent=None, x=960, y=1000, s=0.7, flip=False, eyes="dot", brows="none", mouth="smile", arms="hip|hip",
-                 ant="up", outfit="hat"):
+                 ant="none", outfit="both"):
         self.slot_parent = {}
         self.root = group(parent, x, y, s=(-s if flip else s, s), name="zorp")
         o = self.root
@@ -82,6 +82,8 @@ class Zorp(Character):
     # ------------------------------------------------------------ slots
     def build_option(self, slot, val, g):
         if slot == "ant":
+            if val == "none":
+                return
             tops = {"up": [(-120, -960), (120, -960)], "droop": [(-230, -830), (230, -830)], "zap": [(-130, -980), (130, -980)],
                     "heart": [(-120, -960), (120, -960)]}.get(val, [(-120, -960), (120, -960)])
             for (bx, by), (tx, ty) in zip([(-70, -820), (70, -820)], tops):
@@ -163,14 +165,16 @@ class Zorp(Character):
 
     def _outfit(self, val, g):
         if val in ("hat", "both"):
-            hy = -800
-            hg = group(g, 0, 0, rot=-8)
-            shape(smooth([(-180, hy + 18, "k"), (-110, hy - 2), (110, hy - 2), (180, hy + 18, "k"), (110, hy + 32), (-110, hy + 32)]),
+            hy = -772                     # brim sits snugly on the crown of the head, level
+            hg = group(g)
+            shape(smooth([(-150, hy - 8), (-60, hy - 150), (60, hy - 150), (150, hy - 8)]), HAT, INK, 9, hg)
+            shape(smooth([(-150, hy - 8, "k"), (-140, hy - 118), (-80, hy - 160), (0, hy - 140), (80, hy - 160), (140, hy - 118),
+                          (150, hy - 8, "k")]), HAT, INK, 9, hg)
+            shape(smooth([(-120, hy - 110), (-80, hy - 146), (-10, hy - 132), (-60, hy - 118)]), "#8a6a50", None, 0, hg)
+            shape(rect(-148, hy - 48, 296, 38), "#ff4a6a", INK, 6, hg)
+            shape(smooth([(-250, hy + 10, "k"), (-170, hy - 14), (170, hy - 14), (250, hy + 10, "k"), (170, hy + 28), (-170, hy + 28)]),
                   HAT, INK, 9, hg)
-            shape(smooth([(-104, hy, "k"), (-96, hy - 96), (-44, hy - 120), (0, hy - 104), (44, hy - 120), (96, hy - 96), (104, hy, "k")]),
-                  HAT, INK, 9, hg)
-            shape(rect(-100, hy - 32, 200, 30), "#ff4a6a", INK, 5, hg)
-            stroke(smooth([(-70, hy - 96), (-30, hy - 112)], closed=False), "#8a6a50", 7, hg)
+            stroke(smooth([(-200, hy + 4), (-120, hy - 6), (-40, hy - 8)], closed=False), "#8a6a50", 6, hg)
         if val in ("glasses", "both"):
             for sd in (-1, 1):
                 shape(circle(sd * 96, -600, 86), "#dff3ff", None, 0, g, alpha=0.08)
