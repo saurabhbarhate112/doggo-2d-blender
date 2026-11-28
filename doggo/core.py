@@ -655,6 +655,47 @@ def _curve_from_geom(name, geom, dims, widths=None):
 
 LWNORM = [None]   # None = off; (p_up, p_down): on-screen outline width = w * k**p  (k = world scale of the parent)
 
+# ---------------------------------------------------------------- signature-style hooks
+# STYLE keys (all optional):  cmap(colour)->colour  |  stroke_col: colour or fn  |  lw_mul  |  widen (screen px added to
+# strokes)  |  jitter (screen px, hand-drawn wobble)  |  double (2nd jittered stroke)  |  fill_offset (dx, dy) screen px
+# (print misregistration)  |  fill_alpha  |  alpha_mul
+STYLE = {}
+
+
+class styled:
+    """with styled(cmap=..., jitter=2): everything drawn inside is re-skinned"""
+
+    def __init__(self, **kw):
+        self.kw = kw
+
+    def __enter__(self):
+        self.prev = dict(STYLE)
+        STYLE.update(self.kw)
+
+    def __exit__(self, *a):
+        STYLE.clear()
+        STYLE.update(self.prev)
+
+
+def _map_col(c, fn):
+    if c is None or fn is None:
+        return c
+    if isinstance(c, Grad):
+        return Grad([(st[0], fn(st[1])) + tuple(st[2:]) for st in c.stops], c.p1, c.p2, c.radial, c.r)
+    return fn(c)
+
+
+def _jitter(geom, amt, seed):
+    rnd = random.Random(seed)
+    out = []
+    for knots, closed in geom:
+        ks = []
+        for co, hl, hr in knots:
+            dx, dy = rnd.uniform(-amt, amt), rnd.uniform(-amt, amt)
+            ks.append(((co[0] + dx, co[1] + dy), (hl[0] + dx, hl[1] + dy), (hr[0] + dx, hr[1] + dy)))
+        out.append((ks, closed))
+    return out
+
 
 def world_scale(ob):
     """uniform-ish world scale of ob (1.0 if any ancestor is currently hidden by a zero scale)"""
@@ -681,6 +722,47 @@ def shape(geom, fill=None, stroke=None, w=8, parent=None, x=0, y=0, alpha=1.0, n
         k = world_scale(parent)
         p = LWNORM[0][0] if k > 1 else LWNORM[0][1]
         w = w * k ** (p - 1)
+    fill_dx = fill_dy = 0.0
+    fill_alpha = alpha
+    if STYLE and _MONO[0] is None:
+        ks = world_scale(parent) if parent is not None else 1.0
+        cm = STYLE.get("cmap")
+        fill, stroke = _map_col(fill, cm), _map_col(stroke, cm)
+        sc = STYLE.get("stroke_col")
+        if stroke is not None and sc is not None:
+            stroke = sc(stroke) if callable(sc) else sc
+        if STYLE.get("fill_offset") and fill is not None:
+            fill_dx, fill_dy = STYLE["fill_offset"][0] / ks, STYLE["fill_offset"][1] / ks
+        fill_alpha = alpha * STYLE.get("fill_alpha", 1.0)
+        alpha *= STYLE.get("alpha_mul", 1.0)
+        fill_alpha *= STYLE.get("alpha_mul", 1.0)
+        if stroke is not None:
+            w = w * STYLE.get("lw_mul", 1.0)
+        if STYLE.get("jitter"):
+            _state["n"] += 1
+            geom_plain = geom
+            geom = _jitter(geom, STYLE["jitter"] / ks, _state["n"])
+            if STYLE.get("double") and stroke is not None and w > 0:
+                saved = dict(STYLE)
+                STYLE["double"] = False
+                STYLE["cmap"] = None
+                STYLE["stroke_col"] = None
+                STYLE["fill_offset"] = None
+                STYLE["lw_mul"] = 0.6
+                STYLE["jitter"] = saved["jitter"] * 1.6
+                shape(geom_plain, None, stroke, w, parent, x, y, alpha * 0.55, caps=caps)
+                STYLE.clear()
+                STYLE.update(saved)
+    elif STYLE.get("widen") and stroke is not None:
+        pass
+    if STYLE.get("widen") and stroke is not None:
+        ks = world_scale(parent) if parent is not None else 1.0
+        w = w + STYLE["widen"] / ks
+        if STYLE.get("fill_alpha") is not None:
+            fill_alpha = alpha * STYLE["fill_alpha"]
+    if STYLE.get("alpha_mul") and _MONO[0] is not None:
+        alpha *= STYLE["alpha_mul"]
+        fill_alpha = alpha
     nm = name or _name("s")
     clip = _CLIP[0]
     if _MONO[0] is not None:
@@ -695,8 +777,8 @@ def shape(geom, fill=None, stroke=None, w=8, parent=None, x=0, y=0, alpha=1.0, n
         cu.fill_mode = "BOTH"
         ob = bpy.data.objects.new(nm + "_f", cu)
         _link(ob, host)
-        _place(ob, host, 0 if root else x, 0 if root else y)
-        ob.data.materials.append(material(fill, alpha, clip))
+        _place(ob, host, (0 if root else x) + fill_dx, (0 if root else y) + fill_dy)
+        ob.data.materials.append(material(fill, fill_alpha, clip))
         made.append(ob)
     if stroke is not None and w > 0:
         wl = None
@@ -778,6 +860,15 @@ FONT_ROUND = "Fredoka-SemiBold.ttf"
 def text(s, x=0, y=0, size=60, fnt=FONT_SANS, fill="#000000", outline=None, ow=0, parent=None,
          align="CENTER", valign="CENTER", spacing=1.0, alpha=1.0, italic=False, rot=0):
     g = group(parent, x, y, rot=rot)
+    if STYLE and _MONO[0] is None:
+        fill, outline = _map_col(fill, STYLE.get("cmap")), _map_col(outline, STYLE.get("cmap"))
+    if _MONO[0] is not None:
+        fill = _MONO[0]
+        outline = _MONO[0] if outline is not None else None
+        if STYLE.get("alpha_mul"):
+            alpha *= STYLE["alpha_mul"]
+    if STYLE.get("widen") and outline is not None:
+        ow = ow + STYLE["widen"] / 2
     layers = []
     if outline is not None and ow > 0:
         layers.append((outline, ow))
