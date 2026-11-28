@@ -318,3 +318,76 @@ def sky_portal(parent, x, y, s=1.0):
                for j in range(6)]
         stroke(smooth(pts, closed=False), WHITE, 7, g, alpha=0.8)
     return g
+
+
+# ================================================================== chapter card (reference "CRUSTACEAN LORE" style)
+def _cave_painting(g, kind, x, y, s, col="#9c3b22", alpha=0.55):
+    p = group(g, x, y, s=s)
+    if kind == "mammoth":
+        shape(smooth([(-120, 0, "k"), (-130, -70), (-90, -140), (10, -160), (90, -130), (130, -60), (150, 10, "k"), (110, 10, "k"),
+                      (100, -30), (60, -40), (40, 10, "k"), (0, 10, "k"), (-10, -30), (-70, -30), (-80, 10, "k")]), col, None, 0, p,
+              alpha=alpha)
+        stroke(smooth([(130, -70), (180, -20), (200, -60)], closed=False), col, 22, p, alpha=alpha)
+    elif kind == "hunter":
+        shape(circle(0, -150, 22), col, None, 0, p, alpha=alpha)
+        for a, b in (((0, -128), (0, -50)), ((0, -50), (-30, 0)), ((0, -50), (30, 0)), ((0, -110), (-40, -70)),
+                     ((0, -110), (50, -120))):
+            stroke(line(a, b), col, 14, p, alpha=alpha)
+        stroke(line((-20, -60), (120, -190)), col, 9, p, alpha=alpha)
+    elif kind == "deer":
+        shape(smooth([(-80, -40), (-60, -80), (40, -86), (80, -60), (70, -30), (-60, -26)]), col, None, 0, p, alpha=alpha)
+        for xx in (-60, -30, 40, 60):
+            stroke(line((xx, -40), (xx + 4, 20)), col, 10, p, alpha=alpha)
+        stroke(line((70, -70), (100, -120)), col, 12, p, alpha=alpha)
+        shape(circle(104, -126, 18), col, None, 0, p, alpha=alpha)
+        for sd in (-1, 1):
+            stroke(smooth([(100, -140), (100 + sd * 20, -180), (100 + sd * 40, -200)], closed=False), col, 7, p, alpha=alpha)
+    elif kind == "hand":
+        shape(ellipse(0, 20, 34, 40), col, None, 0, p, alpha=alpha)
+        for a in (-44, -16, 10, 34):
+            stroke(line((math.sin(math.radians(a)) * 20, 0), (math.sin(math.radians(a)) * 64, -54 + abs(a) * 0.4)), col, 16, p,
+                   alpha=alpha)
+        stroke(line((-30, 20), (-70, 0)), col, 15, p, alpha=alpha)
+    return p
+
+
+def painted(parent, txt, x, y, size, fill="#8a4a24", hi="#f2c98a", fnt=FONT_TITLE, fat=0.04):
+    """big chunky letters 'painted' on rock: a lighter rim above, a dark edge below, the paint on top (embossed).
+    A same-colour outline fattens the letters into a rounded heavy look."""
+    g = group(parent, x, y)
+    ow = size * fat
+    text(txt, -3, -4, size, fnt, hi, hi, ow, parent=g, alpha=0.95)
+    text(txt, 3, 5, size, fnt, "#5a2c14", "#5a2c14", ow, parent=g, alpha=0.35)
+    text(txt, 0, 0, size, fnt, fill, fill, ow, parent=g)
+    return g
+
+
+def era_card(parent=None, top="LEVEL 1", main="THE STONE AGE", sub="20,000 years ago", seed=4):
+    """full-bleed cave-wall card; returns (group, [top, main, sub]) - pop the words on the beats"""
+    g = group(parent, name="eracard")
+    full(g, "#d9b48a")
+    r = _rnd(seed)
+    bands = [(0, "#e6c49a"), (180, "#d8b081"), (360, "#e2bd8f"), (560, "#cfa476"), (760, "#dcb486"), (930, "#c99c6e")]
+    for i, (y0, c) in enumerate(bands):
+        pts = [(-600, y0 + 60)]
+        for k in range(9):
+            pts.append((-400 + k * 320, y0 + r.uniform(-50, 50)))
+        pts += [(2600, y0 + 40), (2600, 1800), (-600, 1800)]
+        shape(smooth(pts), c, None, 0, g)
+    for k in range(260):
+        shape(circle(r.uniform(0, 1920), r.uniform(0, 1080), r.uniform(2, 5)), r.choice(["#b88a5c", "#f0d6b0", "#a87a50"]), None, 0,
+              g, alpha=0.6)
+    for k in range(6):
+        x0, y0 = r.uniform(100, 1800), r.uniform(80, 1000)
+        stroke(smooth([(x0, y0), (x0 + 30, y0 + 40), (x0 + 10, y0 + 90)], closed=False), "#a07448", 5, g, alpha=0.7)
+    _cave_painting(g, "mammoth", 250, 960, 1.0)
+    _cave_painting(g, "hunter", 520, 990, 0.9)
+    _cave_painting(g, "deer", 1600, 960, 1.1)
+    _cave_painting(g, "hunter", 1380, 990, 0.8)
+    for (hx, hy, rr) in ((180, 180, -12), (1760, 150, 14), (1660, 300, -8)):
+        hp = _cave_painting(g, "hand", hx, hy, 1.0, "#b8432f", 0.7)
+        hp.rotation_euler.z = -math.radians(rr)
+    w1 = painted(g, top, 960, 250, 130, "#7a3b22")
+    w2 = painted(g, main, 960, 480, 250, "#8a4a24")
+    w3 = painted(g, sub, 960, 690, 84, "#6b3a1e", fnt=FONT_HAND, fat=0.02)
+    return g, [w1, w2, w3]

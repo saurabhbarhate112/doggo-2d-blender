@@ -55,88 +55,104 @@ class Actor:
         self._k(t, self.cx, self.cy, rot=self.crot, ease=ease)
         return self
 
-    # ------------------------------------------------------------ acting
-    def pose(self, t, lean=None, dx=None, dy=None, sq=0.08, ant=0.08, settle=0.2, **slots):
-        """pose change with anticipation, stretch, overshoot and settle"""
-        ta = max(0.0, t - ant)
-        if sq:
-            self._k(max(0.0, ta - 0.05), sx=1, sy=1)
-            self._k(ta, sx=1 + sq * 0.7, sy=1 - sq * 0.7, ease="out")
-            self._k(t, sx=1 - sq * 0.45, sy=1 + sq * 0.8, ease="out")
-            self._k(t + 0.08, sx=1 + sq * 0.25, sy=1 - sq * 0.25)
-            self._k(t + settle, sx=1, sy=1)
-        if lean is not None or dx is not None or dy is not None:
-            nx = self.cx if dx is None else dx
-            ny = self.cy if dy is None else dy
-            nr = self.crot if lean is None else lean
-            self._k(ta, self.cx, self.cy, rot=self.crot, ease="out")
-            ox, oy, orr = nx + (nx - self.cx) * 0.12, ny + (ny - self.cy) * 0.12, nr + (nr - self.crot) * 0.25
-            self._k(t + 0.06, ox, oy, rot=orr)
-            self._k(t + settle, nx, ny, rot=nr)
-            self.cx, self.cy, self.crot = nx, ny, nr
+    # ------------------------------------------------------------ acting (pose-to-pose, no shape warping)
+    def _hold(self, f):
+        key(self.g, f, self.cx, self.cy, rot=self.crot, ease="const")
+
+    def pose(self, t, lean=None, dx=None, dy=None, pop=7.0, ant=None, **kw):
+        """pose swap at t with a 2-frame position pop (never stretches the drawing).
+        ant: slots shown 3 frames earlier as an anticipation pose"""
+        for k in ("sq", "settle"):
+            kw.pop(k, None)
+        if ant:
+            self.set(max(0.0, t - 0.125), **ant)
+        f = T(t)
+        self._hold(f - 1)
+        nx = self.cx if dx is None else dx
+        ny = self.cy if dy is None else dy
+        nr = self.crot if lean is None else lean
+        key(self.g, f, nx + (nx - self.cx) * 0.15, ny - pop, rot=nr + (nr - self.crot) * 0.2, ease="const")
+        self.cx, self.cy, self.crot = nx, ny, nr
+        self._hold(f + 2)
+        self.set(t, **kw)
+        return self
+
+    def hit(self, t, amt=16, d=None, **slots):
+        """impact jolt: knocked down a few px, recovers in 4 frames"""
+        if isinstance(amt, float) and amt < 1:
+            amt = 16
+        f = T(t)
+        self._hold(f - 1)
+        key(self.g, f, self.cx, self.cy + amt, rot=self.crot, ease="const")
+        key(self.g, f + 2, self.cx, self.cy + amt * 0.4, rot=self.crot, ease="const")
+        self._hold(f + 4)
         self.set(t, **slots)
         return self
 
-    def hit(self, t, amt=0.28, d=0.22, **slots):
-        """impact squash (getting bonked, landing, a door falling on you)"""
-        self._k(max(0.0, t - 0.02), sx=1, sy=1)
-        self._k(t, sx=1 + amt, sy=1 - amt, ease="out")
-        self._k(t + d * 0.5, sx=1 - amt * 0.3, sy=1 + amt * 0.3)
-        self._k(t + d, sx=1, sy=1)
-        self.set(t, **slots)
-        return self
-
-    def jump(self, t, h=170, d=0.45, dx=0.0, dy=0.0, land_sq=0.22, air=None, land=None):
-        """crouch -> launch -> hang -> land.  air/land: slot dicts applied at take-off / landing"""
-        x0, y0 = self.cx, self.cy
+    def jump(self, t, h=170, d=0.45, dx=0.0, dy=0.0, crouch=None, air=None, land=None, after=None, spin=0.0, every=2,
+             land_t=0.13, **_):
+        """crouch pose -> airborne on an arc (keyed on twos) -> landing pose -> after pose"""
+        x0, y0, r0 = self.cx, self.cy, self.crot
         x1, y1 = x0 + dx, y0 + dy
-        self._k(max(0.0, t - 0.12), sx=1, sy=1)
-        self._k(t - 0.03, sx=1.16, sy=0.84, ease="out")
-        self._k(t + 0.05, sx=0.86, sy=1.18)
-        self._k(t + d * 0.5, sx=1, sy=1)
-        self._k(t - 0.03, x0, y0, ease="out")
-        self._k(t + d * 0.5, (x0 + x1) / 2, min(y0, y1) - h, ease="in")
-        self._k(t + d, x1, y1, ease="out")
-        self._k(t + d, sx=1 + land_sq, sy=1 - land_sq, ease="out")
-        self._k(t + d + 0.08, sx=1 - land_sq * 0.3, sy=1 + land_sq * 0.3)
-        self._k(t + d + 0.18, sx=1, sy=1)
-        if air:
-            self.set(t, **air)
-        if land:
-            self.set(t + d, **land)
-        self.cx, self.cy = x1, y1
-        return self
-
-    def move(self, t_a, t_b, dx=0.0, dy=0.0, hop=14, step=0.14, legs=None, lean=None):
-        """bouncing travel to a new offset; legs=('run','stand') alternates a 2-pose cycle"""
-        x0, y0 = self.cx, self.cy
-        x1, y1 = x0 + dx, y0 + dy
-        n = max(1, int(round((t_b - t_a) / step)))
-        if lean is not None:
-            self._k(t_a, rot=self.crot, ease="out")
-            self._k(t_a + 0.1, rot=lean)
+        if crouch:
+            self.set(max(0.0, t - 0.15), **crouch)
+            key(self.g, T(max(0.0, t - 0.15)), x0, y0 + 10, rot=r0, ease="const")
+        f0, f1 = T(t), T(t + d)
+        n = max(1, (f1 - f0) // every)
         for i in range(n + 1):
             u = i / n
-            t = t_a + (t_b - t_a) * u
-            b = 0 if i in (0, n) else (-hop if i % 2 else 0)
-            self._k(t, x0 + (x1 - x0) * u, y0 + (y1 - y0) * u + b, ease="lin")
-            if legs and i < n:
-                self.set(t, legs=legs[i % len(legs)])
-        if lean is not None:
-            self._k(t_b, rot=lean)
-            self._k(t_b + 0.15, rot=self.crot)
-        self.cx, self.cy = x1, y1
+            key(self.g, f0 + (f1 - f0) * u, x0 + (x1 - x0) * u, y0 + (y1 - y0) * u - 4 * h * u * (1 - u),
+                rot=r0 + spin * u, ease="const")
+        if air:
+            self.set(t, **air)
+        self.cx, self.cy, self.crot = x1, y1, r0 + spin
+        if land:
+            self.set(t + d, **land)
+            key(self.g, f1, x1, y1 + 10, rot=self.crot, ease="const")
+            self._hold(T(t + d + land_t))
+        if after:
+            self.set(t + d + land_t, **after)
         return self
 
-    def shiver(self, t_a, t_b, amp=4.0, every=2, rot=1.5, seed=5):
-        rnd = random.Random(seed)
-        f = T(t_a)
-        while f < T(t_b):
-            key(self.g, f, self.cx + rnd.uniform(-amp, amp), self.cy + rnd.uniform(-amp * 0.5, amp * 0.5),
-                rot=self.crot + rnd.uniform(-rot, rot), ease="const")
-            f += every
-        key(self.g, T(t_b), self.cx, self.cy, rot=self.crot, ease="const")
+    def move(self, t_a, t_b, dx=0.0, dy=0.0, hop=12, step=0.17, legs=None, lean=None, every=2):
+        """travel on twos with a step bob; legs=('run','stand') alternates a leg cycle each step"""
+        x0, y0 = self.cx, self.cy
+        x1, y1 = x0 + dx, y0 + dy
+        r = self.crot if lean is None else lean
+        f0, f1 = T(t_a), T(t_b)
+        n = max(1, (f1 - f0) // every)
+        stepf = max(2, int(round(step * FPS)))
+        for i in range(n + 1):
+            f = f0 + (f1 - f0) * i // n
+            u = i / n
+            b = -hop if ((f - f0) // stepf) % 2 else 0
+            key(self.g, f, x0 + (x1 - x0) * u, y0 + (y1 - y0) * u + (b if i < n else 0), rot=r, ease="const")
+        if legs:
+            k = 0
+            for f in range(f0, f1, stepf):
+                self.ch.ensure("legs", legs[k % len(legs)])
+                self.ch.sw["legs"].at(f, legs[k % len(legs)])
+                k += 1
+        self.cx, self.cy, self.crot = x1, y1, r
         return self
+
+    def shiver(self, t_a, t_b, amp=2.0, every=2, rot=0.0, seed=5, lines=True):
+        """cold / scared tremble: rhythmic 2 px shake on twos + blinking shake-lines beside the body"""
+        f, k = T(t_a), 0
+        while f < T(t_b):
+            key(self.g, f, self.cx + (amp if k % 2 else -amp), self.cy, rot=self.crot, ease="const")
+            f += every
+            k += 1
+        self._hold(T(t_b))
+        if lines:
+            shake_lines(self, t_a, t_b)
+        return self
+
+    def size(self):
+        """(half width, body centre y, half height) in actor px"""
+        if type(self.ch).__name__ == "Caveman":
+            return 230 * self.s, -430 * self.s, 300 * self.s
+        return 95 * self.s, -200 * self.s, 150 * self.s
 
     def spin(self, t_a, t_b, deg, ease="lin"):
         self._k(t_a, rot=self.crot, ease=ease)
@@ -216,19 +232,40 @@ def pop_in(ob, t, d=0.24, k=0.3, over=1.12):
     return ob
 
 
-def drop_in(ob, t, h=500, d=0.2, sq=0.22, show_it=True):
-    """fall in from above and land with a squash (pivot should be at the object's base)"""
+def drop_in(ob, t, h=500, d=0.2, sq=0.0, show_it=True, bounce=14):
+    """fall in from above (ease-in) and land with a small position bounce - no squash"""
     x, y = pos(ob)
-    sx, sy = ob.scale.x, ob.scale.y
     if show_it:
         show(ob, T(t))
     key(ob, T(t), x, y - h, ease="in")
-    key(ob, T(t + d), x, y)
-    key(ob, T(t), sx=sx * 0.9, sy=sy * 1.1, ease="ease")
-    key(ob, T(t + d), sx=sx * (1 + sq), sy=sy * (1 - sq), ease="out")
-    key(ob, T(t + d + 0.08), sx=sx * (1 - sq * 0.3), sy=sy * (1 + sq * 0.3))
-    key(ob, T(t + d + 0.18), sx=sx, sy=sy)
+    key(ob, T(t + d), x, y, ease="const")
+    key(ob, T(t + d) + 2, x, y - bounce, ease="const")
+    key(ob, T(t + d) + 4, x, y, ease="const")
     return ob
+
+
+def shake_lines(a, t_a, t_b, every=3, col="#111111"):
+    """cartoon tremble marks: short arcs either side of an actor, blinking"""
+    hw, cy, hh = a.size()
+    g1 = group(a.vis)
+    g2 = group(a.vis)
+    for g, ph in ((g1, 0), (g2, 1)):
+        for sd in (-1, 1):
+            for k in (-1, 1):
+                x = sd * (hw + 26 + ph * 10)
+                y = cy + k * hh * 0.45
+                stroke(smooth([(x - sd * 8, y - 26), (x + sd * 6, y), (x - sd * 8, y + 26)], closed=False), col, 6, g)
+    sw = switch("off")
+    off = group(a.vis)
+    sw.add("off", off)
+    sw.add("a", g1)
+    sw.add("b", g2)
+    k = 0
+    for f in range(T(t_a), T(t_b), every):
+        sw.at(f, "a" if k % 2 == 0 else "b")
+        k += 1
+    sw.at(T(t_b), "off")
+    return sw
 
 
 def toss(ob, t, d, dx, dy, h=200, spin=0.0, every=2):

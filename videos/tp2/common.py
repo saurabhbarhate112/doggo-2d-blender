@@ -75,10 +75,9 @@ def frame(s=1.0, fx_=960, fy=540, parent=None):
 
 
 def cam_punch(t, z1=1.08, d=0.12, cx=960, cy=540, z0=1.0, hold=None):
-    cam(T(max(0.0, t - 0.01)), cx, cy, z0, ease="out")
-    cam(T(t + d), cx, cy, z1, ease="ease")
-    if hold is not None:
-        cam(T(hold), cx, cy, z1, ease="ease")
+    """snap zoom on an impact (cut-in, no easing)"""
+    cam(T(max(0.0, t)) - 1, cx, cy, z0, ease="const")
+    cam(T(t), cx, cy, z1, ease="const")
 
 
 def drift(d, z0=1.0, z1=1.04, cx=960, cy=540, cx1=None, cy1=None):
@@ -100,13 +99,45 @@ def speed_burst(t_a, t_b, cx=960, cy=540, color=WHITE, n=30, alpha=0.9, every=2)
     fx.speed_lines_anim(T(t_a), T(t_b), None, every=every, cx=cx, cy=cy, n=n, color=color)
 
 
-def puff(parent, x, y, t, n=7, r=46, spread=110, col=WHITE, d=0.5, seed=2, up=40):
-    """dust / snow puff: circles that burst outward and fade"""
+def puff(parent, x, y, t, n=5, r=46, spread=110, col="#f4f8fb", d=0.45, seed=2, up=40, alpha=0.95, **_):
+    """soft dust / snow cloud: a main cloud that swells and fades + small puffs drifting out (no ink outline)"""
     rnd = random.Random(seed)
+    m = group(parent, x, y)
+    shape(blob(0, 0, r * 1.5, seed=seed, n=8, jit=0.22), col, None, 0, m, alpha=alpha)
+    shape(blob(-r * 0.4, -r * 0.35, r * 0.8, seed=seed + 1, n=7, jit=0.15), mix(col, "#ffffff", 0.6), None, 0, m, alpha=alpha)
+    show(m, T(t), T(t + d) + 1)
+    key(m, T(t), x, y, s=0.45, ease="out")
+    key(m, T(t + d * 0.5), x, y - up * 0.5, s=1.0, ease="ease")
+    key(m, T(t + d), x, y - up, s=1.12)
+    fade(m, T(t + d * 0.35), T(t + d), 1.0, 0.0)
     for i in range(n):
-        a = math.radians(180 + 180 * i / max(1, n - 1) + rnd.uniform(-10, 10))
+        a = math.radians(180 + 180 * i / max(1, n - 1) + rnd.uniform(-12, 12))
         g = group(parent, x, y)
-        shape(circle(0, 0, r * rnd.uniform(0.6, 1.1)), col, INK, 6, g)
+        shape(blob(0, 0, r * rnd.uniform(0.45, 0.7), seed=seed + 10 + i, n=6, jit=0.2), col, None, 0, g, alpha=alpha)
         show(g, T(t), T(t + d) + 1)
-        key(g, T(t), x, y, s=0.4, ease="out")
-        key(g, T(t + d), x + math.cos(a) * spread, y + math.sin(a) * spread * 0.5 - up, s=1.0)
+        key(g, T(t), x, y, s=0.5, ease="out")
+        key(g, T(t + d), x + math.cos(a) * spread, y + math.sin(a) * spread * 0.45 - up, s=1.0)
+        fade(g, T(t + d * 0.4), T(t + d), 1.0, 0.0)
+
+
+def impact_star(parent, x, y, t, s=1.0, d=0.18, col="#ffe066", col2="#ffffff"):
+    """bright filled starburst on an impact (reference style), shown for a few frames"""
+    g = group(parent, x, y, s=s)
+    pts = []
+    for k in range(20):
+        a = 2 * math.pi * k / 20
+        rr = 150 if k % 2 == 0 else 80
+        pts.append((math.cos(a) * rr, math.sin(a) * rr))
+    shape(poly(pts), col, "#ff8a1e", 8, g)
+    shape(poly([(p[0] * 0.55, p[1] * 0.55) for p in pts]), col2, None, 0, g)
+    show(g, T(t), T(t + d))
+    return g
+
+
+def motion_streaks(parent, x, y, t_a, t_b, length=260, n=4, dirx=1, col=INK):
+    g = group(parent, x, y)
+    for k in range(n):
+        yy = (k - (n - 1) / 2) * 34
+        stroke(line((0, yy), (-dirx * length * (0.6 + 0.4 * (k % 2)), yy)), col, 7, g)
+    show(g, T(t_a), T(t_b))
+    return g
