@@ -12,3 +12,5 @@ __pycache__/
 /assets/sfx/*.mp3
 /audio/tp3/*
 !/audio/tp3/voice_master_words.json
+/audio/zf/*
+!/audio/zf/voice_master_words.json

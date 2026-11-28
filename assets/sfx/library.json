@@ -327,5 +327,57 @@
   "dur": 1,
   "gain": -9,
   "prompt": "Sci-fi teleport zap with a sparkly shimmer, quick"
+ },
+ "alien_aww": {
+  "dur": 2,
+  "gain": -8,
+  "prompt": "Crowd of small cartoon aliens going awww together, touched and sweet, squeaky high voices"
+ },
+ "scanner_beep": {
+  "dur": 1,
+  "gain": -12,
+  "prompt": "Supermarket checkout barcode scanner beep, single"
+ },
+ "paper_unroll": {
+  "dur": 2,
+  "gain": -9,
+  "prompt": "Very long paper scroll unrolling fast and flopping onto the floor, cartoon"
+ },
+ "crowd_groan": {
+  "dur": 2,
+  "gain": -10,
+  "prompt": "Small queue of annoyed people groaning in unison"
+ },
+ "bear_growl": {
+  "dur": 2,
+  "gain": -9,
+  "prompt": "Cute cartoon bear giving a soft friendly growl"
+ },
+ "pressure_whistle": {
+  "dur": 2,
+  "gain": -10,
+  "influence": 0.6,
+  "prompt": "Cartoon pressure gauge rising with a whistle like a kettle about to boil"
+ },
+ "sob": {
+  "dur": 2,
+  "gain": -9,
+  "prompt": "Cartoon character bursting into loud comedic sobbing"
+ },
+ "crab_snip": {
+  "dur": 1,
+  "gain": -9,
+  "prompt": "Crab claw snapping shut, cartoon pinch"
+ },
+ "fire_burst": {
+  "dur": 2,
+  "gain": -12,
+  "prompt": "Small house fire crackling with a soft whoosh of flames"
+ },
+ "ding": {
+  "dur": 1,
+  "gain": -10,
+  "influence": 0.6,
+  "prompt": "Bright idea ding, light bulb moment chime"
  }
 }

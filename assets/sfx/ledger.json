@@ -370,5 +370,65 @@
   "status": 200,
   "dur": 1,
   "result": "ok"
+ },
+ "alien_aww": {
+  "id": "af68fed3c3e34ac4a78c732d693d360a",
+  "status": 200,
+  "dur": 2,
+  "result": "ok"
+ },
+ "scanner_beep": {
+  "id": "5fed2868a90041beb8129a65328750db",
+  "status": 200,
+  "dur": 1,
+  "result": "ok"
+ },
+ "paper_unroll": {
+  "id": "08deae5efa33429aa8d2e9c80805359b",
+  "status": 200,
+  "dur": 2,
+  "result": "ok"
+ },
+ "crowd_groan": {
+  "id": "66a6946dd9c740d4ace9dd1d32d44426",
+  "status": 200,
+  "dur": 2,
+  "result": "ok"
+ },
+ "bear_growl": {
+  "id": "87aaaf157fed44f6b61d936c1608e6e9",
+  "status": 200,
+  "dur": 2,
+  "result": "failed: Upstream service timed out. Please try again in a moment."
+ },
+ "pressure_whistle": {
+  "id": "a18124be67b14f9391fc2c03e5c90cc6",
+  "status": 200,
+  "dur": 2,
+  "result": "ok"
+ },
+ "sob": {
+  "id": "d47cbad9b9c247089adccc77b7bfc832",
+  "status": 200,
+  "dur": 2,
+  "result": "ok"
+ },
+ "crab_snip": {
+  "id": "46bfe9d8d3574e63acaba0233567b859",
+  "status": 200,
+  "dur": 1,
+  "result": "ok"
+ },
+ "fire_burst": {
+  "id": "ed58ae92116140579dff0a526f19f0a6",
+  "status": 200,
+  "dur": 2,
+  "result": "ok"
+ },
+ "ding": {
+  "id": "e646cf97d2594d95b135b0377615f39e",
+  "status": 200,
+  "dur": 1,
+  "result": "failed: Upstream service timed out. Please try again in a moment."
  }
 }
