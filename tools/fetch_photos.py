@@ -79,10 +79,11 @@ def fetch(key, q, min_w=900):
         img.save(OUT / f"{key}.jpg", quality=92)
         cred = {"title": p["title"], "author": clean(meta.get("Artist", {}).get("value")) or "unknown",
                 "license": lic, "source": ii.get("descriptionurl"), "query": q}
-        credits = json.loads((OUT / "credits.json").read_text()) if (OUT / "credits.json").exists() else {}
+        credits = json.loads((OUT / "credits.json").read_text(encoding="utf8")) if (OUT / "credits.json").exists() else {}
         credits[key] = cred
-        (OUT / "credits.json").write_text(json.dumps(credits, indent=1, ensure_ascii=False))
-        print(f"{key}: {p['title']} [{lic}] by {cred['author']}")
+        (OUT / "credits.json").write_text(json.dumps(credits, indent=1, ensure_ascii=False), encoding="utf8")
+        print(f"{key}: {p['title']} [{lic}] by {cred['author']}".encode("ascii","replace").decode())
+        time.sleep(2)
         return True
     print(f"{key}: nothing suitable for '{q}'")
     return False

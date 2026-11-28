@@ -333,6 +333,33 @@ class Stickman(Character):
             elif val == "wave":
                 stroke(smooth([(-48, -130), (-72, -80), (-78, -30)], closed=False), ink, LW, g)
                 stroke(smooth([(48, -130), (100, -170), (110, -240)], closed=False), ink, LW, g)
+            elif val == "reach":         # right arm stretched up/right (reaching for the roll)
+                stroke(line((-46, -138), (-80, -30)), ink, LW, g)
+                stroke(smooth([(48, -130), (125, -150), (200, -178)], closed=False), ink, LW, g)
+            elif val == "face":          # hands on cheeks (scream)
+                stroke(smooth([(-48, -130), (-104, -150), (-74, -196)], closed=False), ink, LW, g)
+                stroke(smooth([(48, -130), (104, -150), (74, -196)], closed=False), ink, LW, g)
+            elif val == "point":
+                stroke(line((-46, -138), (-80, -30)), ink, LW, g)
+                stroke(smooth([(48, -130), (120, -132), (190, -136)], closed=False), ink, LW, g)
+            elif val == "hips":
+                stroke(smooth([(-48, -130), (-96, -86), (-44, -50)], closed=False), ink, LW, g)
+                stroke(smooth([(48, -130), (96, -86), (44, -50)], closed=False), ink, LW, g)
+            elif val == "holdup":        # both hands above the head holding something
+                stroke(smooth([(-48, -135), (-70, -210), (-40, -290)], closed=False), ink, LW, g)
+                stroke(smooth([(48, -135), (70, -210), (40, -290)], closed=False), ink, LW, g)
+            elif val == "cross":
+                stroke(smooth([(-48, -130), (-30, -90), (50, -100)], closed=False), ink, LW, g)
+                stroke(smooth([(48, -130), (30, -96), (-50, -108)], closed=False), ink, LW, g)
+            elif val == "shrug":
+                stroke(smooth([(-48, -130), (-100, -96), (-130, -150)], closed=False), ink, LW, g)
+                stroke(smooth([(48, -130), (100, -96), (130, -150)], closed=False), ink, LW, g)
+            elif val == "shiver":        # arms hugging the body
+                stroke(smooth([(-48, -130), (-70, -80), (30, -110)], closed=False), ink, LW, g)
+                stroke(smooth([(48, -130), (70, -84), (-30, -116)], closed=False), ink, LW, g)
+            elif val == "pray":
+                stroke(smooth([(-48, -130), (-60, -90), (-4, -140)], closed=False), ink, LW, g)
+                stroke(smooth([(48, -130), (60, -90), (4, -140)], closed=False), ink, LW, g)
         elif slot == "eyes":
             L, R = (-34, -8), (34, -8)
             if val == "dot":

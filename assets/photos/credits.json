@@ -8,7 +8,7 @@
  },
  "mantis_burrow": {
   "title": "File:Squille multicolore (Odontodactylus scyllarus) (Ifremer 00619-73081 - 29066).jpg",
-  "author": "Jerome Paillet (IFREMER, Laboratoire d'OcÈanographie Physique et Spatiale, Centre Bretagne - ZI de la Pointe du Diable - CS 10070 - 29280 PlouzanÈ)",
+  "author": "Jerome Paillet (IFREMER, Laboratoire d'Oc√©anographie Physique et Spatiale, Centre Bretagne - ZI de la Pointe du Diable - CS 10070 - 29280 Plouzan√©)",
   "license": "CC BY 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Squille_multicolore_(Odontodactylus_scyllarus)_(Ifremer_00619-73081_-_29066).jpg",
   "query": "Odontodactylus scyllarus"
@@ -43,7 +43,7 @@
  },
  "mantis_club": {
   "title": "File:Squille multicolore (Odontodactylus scyllarus) (Ifremer 00619-73081 - 29066).jpg",
-  "author": "Jerome Paillet (IFREMER, Laboratoire d'OcÈanographie Physique et Spatiale, Centre Bretagne - ZI de la Pointe du Diable - CS 10070 - 29280 PlouzanÈ)",
+  "author": "Jerome Paillet (IFREMER, Laboratoire d'Oc√©anographie Physique et Spatiale, Centre Bretagne - ZI de la Pointe du Diable - CS 10070 - 29280 Plouzan√©)",
   "license": "CC BY 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Squille_multicolore_(Odontodactylus_scyllarus)_(Ifremer_00619-73081_-_29066).jpg",
   "query": "Odontodactylus scyllarus"
@@ -54,5 +54,82 @@
   "license": "CC BY 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Something_w_crab_at_Brennan%27s.jpg",
   "query": "crab eggs"
+ },
+ "tersorium": {
+  "title": "File:Xylospongium.jpg",
+  "author": "Dickson. Herdemerten ( Hannibal21 )",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Xylospongium.jpg",
+  "query": "xylospongium"
+ },
+ "garderobe": {
+  "title": "File:Garderobe, Peveril Castle, Derbyshire.jpg",
+  "author": "Dave.Dunford",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Garderobe,_Peveril_Castle,_Derbyshire.jpg",
+  "query": "garderobe castle toilet"
+ },
+ "henry8": {
+  "title": "File:After Hans Holbein the Younger - Portrait of Henry VIII - Google Art Project.jpg",
+  "author": "Workshop of Hans Holbein the Younger",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:After_Hans_Holbein_the_Younger_-_Portrait_of_Henry_VIII_-_Google_Art_Project.jpg",
+  "query": "Henry VIII Holbein portrait"
+ },
+ "rabelais": {
+  "title": "File:Rabelais, Fran√ßois - btv1b10660256p.jpg",
+  "author": "unknown",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Rabelais,_Fran%C3%A7ois_-_btv1b10660256p.jpg",
+  "query": "Francois Rabelais portrait"
+ },
+ "wheeler_patent": {
+  "title": "File:Toilet-paper-roll-patent-US465588-0.png",
+  "author": "Seth Wheeler",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Toilet-paper-roll-patent-US465588-0.png",
+  "query": "toilet paper roll patent 1891"
+ },
+ "mullein": {
+  "title": "File:Verbascum thapsus leaf1 (15758777033).jpg",
+  "author": "Harry Rose from South West Rocks, Australia",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Verbascum_thapsus_leaf1_(15758777033).jpg",
+  "query": "Verbascum thapsus leaves rosette"
+ },
+ "washlet": {
+  "title": "File:Decisions, decisions (36069101272).jpg",
+  "author": "Phil Whitehouse from London, United Kingdom",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Decisions,_decisions_(36069101272).jpg",
+  "query": "Washlet control panel"
+ },
+ "nettle": {
+  "title": "File:Nettle's hair.jpg",
+  "author": "Virginio Leonti",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Nettle%27s_hair.jpg",
+  "query": "Urtica dioica stinging hairs"
+ },
+ "corn_cob": {
+  "title": "File:Dried corn cobs and kernels stored in a rustic barn during autumn harvest season.jpg",
+  "author": "Shixart1985",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dried_corn_cobs_and_kernels_stored_in_a_rustic_barn_during_autumn_harvest_season.jpg",
+  "query": "dried corn cob"
+ },
+ "ostia_latrine": {
+  "title": "File:Remains of Public Latrine, Ostia Antica (9089868266).jpg",
+  "author": "Larry from Charlottetown, PEI, Canada",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Remains_of_Public_Latrine,_Ostia_Antica_(9089868266).jpg",
+  "query": "Roman latrine Ostia Antica"
+ },
+ "sages_painting": {
+  "title": "File:Ostia antica-18.jpg",
+  "author": "Patrick Denker",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Ostia_antica-18.jpg",
+  "query": "Seven Sages Ostia"
  }
 }

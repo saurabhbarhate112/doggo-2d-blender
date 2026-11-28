@@ -6,3 +6,6 @@
 __pycache__/
 *.pyc
 /final/
+/assets/music/
+/audio/tp/*
+!/audio/tp/voice_master_words.json

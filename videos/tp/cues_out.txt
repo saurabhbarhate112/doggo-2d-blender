@@ -1,0 +1,153 @@
+toilet_reach                 0.02  1.00  Oh no!
+empty_roll                   2.32  1.00  You're on the toilet
+grug_intro                   5.80  1.00  Relax, my soft
+grug_news                    9.54  1.00  and I have news!
+timeline                    11.52  1.00  Humans have been around
+tp_sliver                   14.56  1.00  The toilet paper roll?
+pct999                      17.90  1.00  So for more than
+zero_rolls                  22.60  1.00  Zero rolls!
+title_q                     25.92  1.00  So how did ancient
+lets_find                   28.44  1.00  Let's find out,
+portal                      30.70  1.00  into the time hole
+l1_card                     33.26  1.00  Welcome to my neighborhood,
+no_paper                    36.80  1.00  No paper, no plumbing,
+bad_news                    40.04  1.00  Now, the bad news.
+no_evidence                 41.66  1.00  There's basically no
+fossil                      45.50  1.00  Funny thing, used leaves
+guesses                     48.74  1.00  But we can make good
+menu                        52.90  1.00  Leaves, grass, moss,
+snow                        57.16  1.00  And in winter,
+wet_wipe                    60.76  0.53  Nature's ice-cold wet
+right_leaf                  63.02  1.00  The trick is picking
+mullein                     65.32  1.00  Some leaves are big,
+cowboy                      68.62  1.00  Hikers still call
+nettle                      70.88  1.00  But grab a stinging
+burn                        72.70  1.00  and you will remember
+grug_remembers              77.62  1.00  Grug remembers.
+rate1                       79.56  1.00  Grug still remembers.
+l2_card                     81.60  1.00  Next stop, ancient Greece.
+greece_home                 82.70  1.00  Home of philosophy,
+pessoi                      87.26  1.00  Greeks used
+saying                      90.86  1.00  There's even an old
+three                       95.24  1.00  Three, not two,
+precise                     97.88  1.00  Very precise people.
+cup                        100.16  1.00  A Greek wine cup
+party                      104.90  1.00  Imagine drinking
+doctors                    106.66  1.00  In 2012,
+irritation                 109.16  1.00  and they gently suggested
+hemorrhoids                114.16  1.00  And maybe hemorrhoids.
+brave                      116.16  1.00  Thank you, doctors.
+rich                       118.42  1.00  And if you were rich?
+comedy                     119.62  1.00  In one Greek comedy,
+garlic                     125.58  1.00  Now he uses garlic.
+flex                       128.50  1.00  Garlic. As a flex.
+champions                  130.70  1.00  But the Greeks weren't
+neighbors                  133.04  1.00  That title goes
+l3_card                    135.62  1.00  Welcome to Rome!
+latrine                    137.38  1.00  And this is a public
+bench                      139.84  1.00  A long marble bench
+ostia                      142.24  1.00  One in the town
+no_walls                   145.04  1.00  No walls, no doors,
+strangers                  146.84  1.00  just you, 19 strangers,
+chatted                    150.98  1.00  Romans chatted here,
+channel                    156.44  1.00  Under your feet,
+tersorium                  159.36  1.00  and in it was this,
+rinse                      164.06  1.00  You'd rinse it,
+next_person                168.90  1.00  and leave it there
+historians                 171.78  1.00  To be fair, historians
+shared                     174.90  1.00  Was the sponge shared?
+brush                      177.88  1.00  Some think it was
+scariest                   182.34  1.00  And the sponge wasn't
+sewer                      184.96  1.00  Down in the sewer
+hello                      188.34  1.00  And sometimes, they came
+fire                       191.56  1.00  Gas from below
+fortuna                    195.00  1.00  So, some toilets
+luck                       199.22  1.00  Because if you needed
+favorite                   202.62  1.00  My favorite part?
+painting                   203.34  1.00  A wall painting
+solon                      208.26  1.00  Solon rubbed
+thales                     210.48  1.00  Thales said,
+chilon                     212.92  1.00  And Cylon taught
+wisdom                     216.56  1.00  2,000 years of wisdom,
+l4_card                    219.30  1.00  Meanwhile, on the other
+thing1                     223.38  1.00  Thing one, sticks.
+silk_road                  225.04  0.62  At a 2,000-year-old Silk Road
+found_sticks               227.94  1.00  archaeologists found hygiene
+cloth                      230.84  1.00  Wooden sticks with cloth
+poop                       233.34  1.00  Some still had
+parasite                   237.12  1.00  Scientists studied it
+far_away                   239.66  1.00  that didn't even live
+travelers                  241.62  1.00  Proof that travelers
+beautiful                  245.00  1.00  Science is beautiful.
+disgusting                 247.00  1.00  And disgusting.
+thing2                     249.54  1.00  Thing 2. Paper.
+invented                   250.56  1.00  China invented paper.
+yan                        252.40  1.00  And in the year 589,
+tells_us                   260.33  1.00  Which tells us,
+court                      263.41  1.00  By 1393,
+huge                       269.99  1.00  Each one about
+perfumed                   273.21  1.00  and the royal family
+fancy                      278.25  1.00  Very fancy.
+rest_world                 279.53  1.00  The rest of the world?
+traveler                   281.99  1.00  In the year 851,
+wrote                      286.61  1.00  He wrote that
+remember                   291.59  1.00  Remember that guy.
+l5_card                    294.39  1.00  Over in Europe,
+garderobe                  297.87  1.00  Castle toilets were
+chute                      299.75  1.00  A stone seat over
+moat                       305.53  1.00  So if your plan
+dont                       309.21  1.00  maybe don't.
+wipe_menu                  311.41  1.00  To wipe, people used
+viking_moss                315.97  1.00  In Scotland,
+how_you_think              321.61  1.00  that may have been
+kings                      324.77  1.00  Kings had it easier.
+groom                      326.41  1.00  England's Henry
+argue                      331.69  1.00  Historians argue about
+powerful                   334.91  1.00  But it was one
+resume                     338.23  1.00  Put that on your
+rabelais                   340.17  1.00  And in 1534,
+giant                      344.65  1.00  where a young giant
+hat_pillow                 347.83  1.00  A hat, a pillow,
+not_well                   350.27  1.00  Which did not go
+winner                     352.65  1.00  And the winner?
+goose                      352.71  1.00  The neck of a live,
+dont_try                   356.25  1.00  Please do not try
+l6_card                    359.93  1.00  Fast forward to
+tool                       363.63  1.00  The tool of choice?
+corn                       364.81  1.00  Dried corn cobs.
+joke                       368.07  1.00  There's even an old farm
+paper_arrived              375.43  1.00  Then paper arrived,
+almanac                    378.41  0.97  The old farmer's
+nails                      382.65  1.00  and plenty of those
+sears                      385.43  1.00  Families also used
+glossy                     390.13  1.00  Legend says when
+spreads                    394.57  1.00  because shiny paper
+l7_card                    400.47  1.00  Finally, in 1857,
+aloe                       407.31  1.00  Flat sheets soaked
+signed                     410.33  1.00  And his name was
+scott                      414.81  1.00  In 1890, the Scott
+fair                       418.69  1.00  but at first they
+perforated                 422.55  1.00  Then came perforated
+patent                     426.09  1.00  And one of those
+argument                   431.29  1.00  So yes, that argument
+over                       434.47  1.00  Over.
+hurts                      435.47  1.00  But here's the part
+splinter_ad                437.67  1.00  In 1935,
+splinter_free              441.87  1.00  Splinter free.
+wasnt                      446.49  1.00  Which means before
+winner_q                   450.45  1.00  So is toilet paper
+twist                      452.83  1.00  Here's the twist.
+callback                   454.39  1.00  Remember that traveler
+agrees                     460.33  1.00  Today, a huge part
+bidet                      463.47  1.00  Water, bidets in Italy,
+lota                       465.51  1.00  hand showers and water
+japan                      468.59  1.00  and Japanese toilets
+journey                    473.27  1.00  So, maybe we didn't
+circle                     475.93  1.00  Maybe we just walked
+final_q                    479.51  1.00  How did ancient humans survive without toilet paper?
+lineup                     482.11  1.00  leaves, stones, snow,
+fine                       490.09  1.00  And honestly,
+back                       492.53  1.00  Now, back to your
+gift                       495.49  1.00  Don't worry, buddy.
+used_little                498.33  1.00  It's only been used
+subscribe                  500.11  1.00  Subscribe, and maybe
