@@ -9,11 +9,11 @@ from .people import draw_arm, parse_arms
 
 INK = "#111111"
 WHITE = "#ffffff"
-COAT, COAT_D, COAT_L = "#c9a36a", "#a8844e", "#dcbb86"
+COAT, COAT_D, COAT_L = "#d9a45a", "#b07c38", "#eec07c"
 HAT, HAT_D = "#5a4536", "#3e2f24"
 
 KINDS = {
-    "zorp": dict(skin="#8fdc5a", skin_d="#6cbf3e", eyes=2),
+    "zorp": dict(skin="#7fdc4a", skin_d="#55b52f", eyes=2),
     "blip": dict(skin="#5fd0d8", skin_d="#3fb0ba", eyes=1),
     "glorb": dict(skin="#b78cf0", skin_d="#9466d6", eyes=3),
     "stack": dict(skin="#8fdc5a", skin_d="#6cbf3e", eyes=2),
@@ -49,6 +49,10 @@ class Agent(Host):
             shape(poly([(-8, -440), (8, -440), (14, -360), (0, -340), (-14, -360)]), "#c0392b", INK, 5, b)
         for sd in (-1, 1):
             shape(poly([(sd * 60, -470), (sd * 4, -380), (sd * 40, -330), (sd * 110, -460)]), COAT_D, INK, 7, b)
+        for sd in (-1, 1):
+            shape(smooth([(sd * 40, -476, "k"), (sd * 150, -500, "k"), (sd * 172, -440), (sd * 120, -452)]), COAT_L, INK, 7, b)
+            shape(rrect(sd * 140 - 42, -240, 84, 52, 10), COAT_D, INK, 6, b)
+            stroke(line((sd * 140 - 34, -226), (sd * 140 + 34, -226)), COAT_L, 5, b)
         shape(rect(-200, -300, 400, 34), COAT_D, INK, 8, b)
         shape(rrect(-26, -306, 52, 46, 8), "#e0a526", INK, 6, b)
         for yy in (-250, -210):
@@ -73,6 +77,9 @@ class Agent(Host):
         self._ant_parent = h
         self._init_slots({"ant": (h, ant)})
         shape(hp, skin, INK, LW, h)
+        if kind == "zorp":
+            shape(smooth([(190, -760), (196, -680), (150, -566), (70, -502), (0, -490), (90, -540), (150, -620), (176, -700)]),
+                  self.k["skin_d"], None, 0, h)
         shape(smooth([(-120, -840), (-60, -880), (20, -884), (-40, -856), (-110, -800)]), mix(skin, WHITE, 0.45), None, 0, h)
         for sd in (-1, 1):
             shape(ellipse(sd * 120, -566, 26, 14), "#ff8fb1", None, 0, h, alpha=0.5)
@@ -128,6 +135,16 @@ class Agent(Host):
             return
         if slot == "mouth":
             face_part(slot, val, g, self.FK)
+            return
+        if slot == "brows":
+            B = {"soft": [(-30, 0), (0, -8), (30, 0)], "raised": [(-30, 4), (0, -14), (30, 2)],
+                 "angry": [(-30, -12), (0, -2), (30, 12)], "worried": [(-30, 12), (0, -2), (30, -10)],
+                 "smug": [(-30, -2), (0, -6), (30, 6)]}.get(val)
+            if B is None:
+                return
+            for sd in (-1, 1):
+                pts = [(sd * 78 + sd * x, -770 + y) for x, y in B]
+                stroke(smooth(pts, closed=False), "#2f6b1e", 18, g)
             return
         super().build_option(slot, val, g)
 
@@ -194,7 +211,7 @@ class Agent(Host):
             else:
                 ey = -680 if n == 2 else -660
                 for sd in (-1, 1):
-                    shape(rrect(sd * 78 - 62, ey - 46, 124, 100, 34), "#dff3ff", None, 0, g, alpha=0.22)
+                    shape(rrect(sd * 78 - 62, ey - 46, 124, 100, 34), "#dff3ff", None, 0, g, alpha=0.1)
                     shape(rrect(sd * 78 - 62, ey - 46, 124, 100, 34), None, "#1a1a22", 13, g)
                     stroke(line((sd * 78 - 30, ey - 26), (sd * 78 - 6, ey - 34)), WHITE, 7, g, alpha=0.8)
                 stroke(line((-20, ey - 6), (20, ey - 6)), INK, 9, g)

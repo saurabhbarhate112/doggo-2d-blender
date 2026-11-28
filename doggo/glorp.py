@@ -164,3 +164,46 @@ def clipboard2(parent=None, x=0, y=0, s=1.0, rot=0):
     for k in range(5):
         stroke(line((-70, -80 + k * 44), (60 - (k % 2) * 30, -80 + k * 44)), "#7a8aa0", 6, g)
     return g
+
+
+def bubble(parent=None, x=0, y=0, txt="I'M FINE :)", w=420, h=150, tail=(-1, 1), size=70, fill=WHITE, tcol=INK):
+    """speech bubble with a tail pointing toward tail=(dx, dy) (signs); origin = bubble centre"""
+    g = group(parent, x, y, name="bubble")
+    tx, ty = tail
+    base = [(tx * w * 0.12 - 30, h / 2 - 8), (tx * w * 0.12 + 30, h / 2 - 8), (tx * w * 0.3, h / 2 + 70)]
+    shape(poly(base), fill, INK, 8, g)
+    shape(rrect(-w / 2, -h / 2, w, h, h * 0.45), fill, INK, 9, g)
+    shape(poly([(base[0][0] + 6, base[0][1] - 10), (base[1][0] - 6, base[1][1] - 10), (base[2][0], base[2][1] - 14)]), fill, None, 0, g)
+    text(txt, 0, 4, size, FONT_TITLE, tcol, parent=g)
+    return g
+
+
+def house(parent=None, x=0, y=0, s=1.0):
+    """little house (origin = ground centre); returns group"""
+    g = group(parent, x, y, s=s, name="house")
+    shape(rect(-190, -300, 380, 300), "#ffd9a0", INK, 10, g)
+    shape(rect(-180, -296, 120, 290), "#ffe6bd", None, 0, g)
+    shape(poly([(-230, -290), (0, -470), (230, -290)]), "#e8524a", INK, 10, g)
+    shape(poly([(-200, -296), (0, -446), (-60, -296)]), "#ff7a6a", None, 0, g)
+    shape(rrect(-50, -170, 100, 170, 10), "#8a5528", INK, 8, g)
+    shape(circle(30, -84, 8), "#ffd23a", INK, 3, g)
+    for sx in (-125, 125):
+        shape(rrect(sx - 45, -230, 90, 80, 8), "#9fdcff", INK, 7, g)
+        stroke(line((sx, -230), (sx, -150)), INK, 5, g)
+    return g
+
+
+def flames(parent=None, x=0, y=0, s=1.0, seed=1):
+    """two flame frames for flicker (returns (group, a, b))"""
+    g = group(parent, x, y, s=s)
+    out = []
+    for k in range(2):
+        f = group(g)
+        sh = 1 if k == 0 else -1
+        shape(smooth([(-120, 0), (-150, -120), (-90, -200), (-70 + sh * 10, -320, "k"), (-20, -200), (20 + sh * 20, -360, "k"), (70, -210),
+                      (110 + sh * 8, -300, "k"), (150, -120), (120, 0)]), "#ff6a2a", INK, 9, f)
+        shape(smooth([(-70, 0), (-90, -90), (-40, -150), (-20 + sh * 8, -230, "k"), (20, -140), (50 + sh * 10, -220, "k"), (80, -100),
+                      (70, 0)]), "#ffc23a", None, 0, f)
+        shape(smooth([(-30, 0), (-34, -60), (0 + sh * 6, -120, "k"), (30, -60), (26, 0)]), "#fff3a6", None, 0, f)
+        out.append(f)
+    return g, out[0], out[1]

@@ -150,7 +150,8 @@ class Actor:
 
     def size(self):
         """(half width, body centre y, half height) in actor px"""
-        if type(self.ch).__name__ in ("Caveman", "Agent"):
+        base = self.ch.copies[0] if hasattr(self.ch, "copies") else self.ch
+        if type(base).__name__ in ("Caveman", "Agent"):
             return 230 * self.s, -430 * self.s, 300 * self.s
         return 95 * self.s, -200 * self.s, 150 * self.s
 
@@ -174,21 +175,21 @@ class Actor:
         self._k(t, sx=k, sy=k, ease=ease)
         return self
 
-    def nod(self, t, deg=6.0, d=0.22):
+    def _heads(self):
         h = self.head
-        if h is None:
-            return self
-        key(h, T(t), rot=self.hrot, ease="out")
-        key(h, T(t + d * 0.4), rot=self.hrot + deg, ease="ease")
-        key(h, T(t + d), rot=self.hrot)
+        return [] if h is None else (list(h) if isinstance(h, (list, tuple)) else [h])
+
+    def nod(self, t, deg=6.0, d=0.22):
+        for h in self._heads():
+            key(h, T(t), rot=self.hrot, ease="out")
+            key(h, T(t + d * 0.4), rot=self.hrot + deg, ease="ease")
+            key(h, T(t + d), rot=self.hrot)
         return self
 
     def tilt(self, t, deg, d=0.15):
-        h = self.head
-        if h is None:
-            return self
-        key(h, T(max(0.0, t - d)), rot=self.hrot, ease="out")
-        key(h, T(t), rot=deg)
+        for h in self._heads():
+            key(h, T(max(0.0, t - d)), rot=self.hrot, ease="out")
+            key(h, T(t), rot=deg)
         self.hrot = deg
         return self
 
