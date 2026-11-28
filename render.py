@@ -32,6 +32,7 @@ ap.add_argument("--step", type=int, default=1)
 ap.add_argument("--out", default=os.path.join(ROOT, "out", "frames"))
 ap.add_argument("--keep-going", action="store_true", help="skip shots that fail to build (previews)")
 ap.add_argument("--blend", default=None, help="save the built .blend of the first shot here")
+ap.add_argument("--dump-sfx", default=None, help="build every shot (no rendering) and write its sfx() events as JSON here")
 a = ap.parse_args(argv)
 
 mod = importlib.import_module(f"videos.{a.video}.shots")
@@ -54,6 +55,23 @@ def state_sig(sc, f):
             vals.append(round(fc.evaluate(f), 5))
     return hashlib.md5(repr(vals).encode()).hexdigest()
 
+
+if a.dump_sfx:
+    import json
+    from doggo import sfx as _sfx
+    events = []
+    for (t0, t1, fn) in SHOTS:
+        core.new_scene(res=(64, 36), samples=1)
+        core.set_shot_start(t0)
+        _sfx.EVENTS.clear()
+        fn()
+        core.finalize()
+        events += [dict(t=e[0], name=e[1], gain=e[2], shot=fn.__name__) for e in _sfx.EVENTS]
+    events.sort(key=lambda e: e["t"])
+    with open(a.dump_sfx, "w") as fh:
+        json.dump(events, fh, indent=0)
+    print(f"wrote {len(events)} sfx events -> {a.dump_sfx}", flush=True)
+    sys.exit(0)
 
 t_start = time.time()
 n_rendered = n_copied = 0

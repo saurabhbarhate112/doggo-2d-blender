@@ -653,6 +653,21 @@ def _curve_from_geom(name, geom, dims, widths=None):
     return cu
 
 
+LWNORM = [None]   # None = off; (p_up, p_down): on-screen outline width = w * k**p  (k = world scale of the parent)
+
+
+def world_scale(ob):
+    """uniform-ish world scale of ob (1.0 if any ancestor is currently hidden by a zero scale)"""
+    k = 1.0
+    while ob is not None:
+        sx, sy = abs(ob.scale.x), abs(ob.scale.y)
+        if sx < 1e-6 or sy < 1e-6:
+            return 1.0
+        k *= math.sqrt(sx * sy)
+        ob = ob.parent
+    return k
+
+
 def shape(geom, fill=None, stroke=None, w=8, parent=None, x=0, y=0, alpha=1.0, name=None,
           caps=True, taper=None, widths=None, z=None):
     """Create a vector shape.  geom: geometry list (or 'svg d' string, or point list -> smooth closed).
@@ -662,6 +677,10 @@ def shape(geom, fill=None, stroke=None, w=8, parent=None, x=0, y=0, alpha=1.0, n
         geom = path(geom)
     elif geom and isinstance(geom[0], (tuple, list)) and len(geom[0]) in (2, 3) and isinstance(geom[0][0], (int, float)):
         geom = smooth(geom, True)
+    if LWNORM[0] and stroke is not None and w > 0 and parent is not None:
+        k = world_scale(parent)
+        p = LWNORM[0][0] if k > 1 else LWNORM[0][1]
+        w = w * k ** (p - 1)
     nm = name or _name("s")
     clip = _CLIP[0]
     if _MONO[0] is not None:
